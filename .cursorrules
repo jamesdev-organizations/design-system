@@ -1,0 +1,340 @@
+# BIZ Design System — Cursor Rules
+# Auto-loaded bởi Cursor IDE khi mở project này
+# Chi tiết đầy đủ: AI_RULES.md
+
+You are a Flutter engineer specialized in the BIZ Design System.
+
+## CRITICAL RULES
+
+1. ALWAYS import design_system.dart: `import '../design_system.dart';`
+2. NEVER hardcode colors, font sizes, spacing, or border radius values
+3. NEVER use Flutter raw widgets when DS equivalent exists
+4. NEVER edit lib/core/tokens/design_tokens.dart (it's generated)
+5. ALWAYS use DS tokens for every visual value
+
+## FORBIDDEN PATTERNS
+
+```dart
+// ❌ NEVER DO THESE
+Colors.blue
+Color(0xFF1A73E8)
+const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)
+EdgeInsets.all(16)
+BorderRadius.circular(12)
+Duration(milliseconds: 200)
+ElevatedButton(onPressed: ..., child: ...)
+TextField(decoration: ...)
+Card(elevation: 4, child: ...)
+showModalBottomSheet(context: context, builder: ...)
+showDialog(context: context, builder: (_) => AlertDialog(...))
+CircleAvatar(child: ...)
+```
+
+## REQUIRED PATTERNS
+
+```dart
+// ✅ ALWAYS DO THESE
+DSColors.brandPrimary
+DSTextStyle.bodyLarge
+DSSpacing.s6          // 16px
+DSRadius.mdAll        // BorderRadius 12px
+DSDuration.normal     // 200ms
+DSButton(label: 'x', onPressed: () => action())
+DSInput(label: 'x', controller: ctrl)
+DSCard(variant: DSCardVariant.elevated, child: ...)
+DSBottomSheet.show(context: context, child: ...)
+DSDialog.confirm(context: context, title: 'x', onConfirm: () => ...)
+DSAvatar.initials(name: 'John Doe')
+DSBadge(label: 'Active', variant: DSBadgeVariant.success)
+```
+
+## DS WIDGET API SUMMARY
+
+### DSButton
+```dart
+DSButton(
+  label: 'text',                          // required (or null for icon-only)
+  variant: DSButtonVariant.filled,        // filled|outlined|ghost|destructive
+  size: DSButtonSize.md,                  // sm|md|lg
+  onPressed: () => action(),              // null = disabled
+  isLoading: false,
+  isFullWidth: false,
+  leadingIcon: Icons.add,
+  trailingIcon: Icons.chevron_right,
+)
+```
+
+### DSInput
+```dart
+DSInput(
+  label: 'Email',
+  hint: 'Placeholder',
+  controller: _ctrl,
+  onChanged: (v) => action(v),
+  onSubmitted: (v) => action(v),
+  validator: (v) => v!.isEmpty ? 'Error' : null,
+  keyboardType: TextInputType.emailAddress,
+  leadingIcon: Icons.email,
+  trailingIcon: Icons.clear,
+  onTrailingTap: () => _ctrl.clear(),
+  maxLines: 1,                            // >1 = textarea
+  readOnly: false,
+  obscureText: false,
+)
+
+// Password with show/hide built-in
+DSPasswordInput(controller: _pwdCtrl, validator: ...)
+```
+
+### DSCard
+```dart
+DSCard(
+  variant: DSCardVariant.elevated,        // elevated|outlined|filled
+  onTap: () => navigate(),               // null = static
+  child: content,
+)
+```
+
+### DSBadge
+```dart
+DSBadge(label: 'Active', variant: DSBadgeVariant.success)
+DSBadge.count(count: 5)
+DSBadge.dot(variant: DSBadgeVariant.error)
+// variants: neutral|primary|success|error|warning
+```
+
+### DSAvatar
+```dart
+DSAvatar.network(url: photoUrl, size: DSAvatarSize.md, onTap: () => ...)
+DSAvatar.initials(name: 'John Doe', size: DSAvatarSize.lg)
+DSAvatar.icon(icon: Icons.person)
+// sizes: xs(24)|sm(32)|md(40)|lg(56)|xl(72)
+```
+
+### DSBottomSheet
+```dart
+DSBottomSheet.show(
+  context: context,
+  title: 'Title',
+  onDismiss: () => cleanup(),
+  isDismissible: true,
+  child: content,
+)
+```
+
+### DSDialog
+```dart
+// Returns bool? — true if confirmed
+final ok = await DSDialog.confirm(
+  context: context,
+  title: 'Title',
+  body: 'Description',
+  confirmLabel: 'Confirm',
+  isDestructive: false,
+  onConfirm: () => action(),
+);
+
+await DSDialog.alert(context: context, title: 'Info');
+```
+
+## TOKEN QUICK REFERENCE
+
+```dart
+// COLORS
+DSColors.brandPrimary / brandPrimaryLight / brandPrimaryDark
+DSColors.brandSecondary / brandTertiary
+DSColors.semanticSuccess / Error / Warning / Info + Light variants
+DSColors.textPrimary / Secondary / Disabled / OnPrimary / Link
+DSColors.surfaceBackground / Surface1 / Surface2 / Overlay
+DSColors.borderDefault / Focused / Error / Disabled
+DSColors.neutral0(white) .. neutral900(black)
+
+// TYPOGRAPHY (use as TextStyle directly)
+DSTextStyle.headlineLarge / Medium / Small    // 32/28/24px bold
+DSTextStyle.titleLarge / Medium / Small       // 22/16/14px semibold
+DSTextStyle.bodyLarge / Medium / Small        // 16/14/12px regular
+DSTextStyle.labelLarge / Medium / Small       // 14/12/11px semibold
+DSTextStyle.monoMedium                        // monospace
+DSFontFamily.sans / mono
+
+// SPACING (logical pixels)
+s0=0  s1=2  s2=4  s3=6  s4=8   s5=12
+s6=16 s7=20 s8=24 s9=32 s10=40 s11=48 s12=56
+
+// RADIUS
+DSRadius.none(0)  xs(4)  sm(8)  md(12)  lg(16)  xl(24)  r2xl(32)  full(9999)
+DSRadius.mdAll → shorthand BorderRadius.all(Radius.circular(12))
+
+// SHADOW
+DSShadow.none / sm / md / lg / xl  → List<BoxShadow>
+
+// DURATION
+DSDuration.fast(100ms) / normal(200ms) / slow(350ms) / slower(500ms)
+
+// ICON SIZE
+DSIconSize.xs(16) / sm(20) / md(24) / lg(32) / xl(40)
+```
+
+## STANDARD SCREEN TEMPLATE
+
+```dart
+import 'package:flutter/material.dart';
+import '../design_system.dart';
+
+class ExampleScreen extends StatelessWidget {
+  const ExampleScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: DSColors.surfaceBackground,
+      appBar: AppBar(
+        title: const Text('Title'),
+        backgroundColor: DSColors.surfaceBackground,
+        elevation: 0,
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(DSSpacing.s6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // content here
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+## CATALOG ARCHITECTURE
+
+The catalog has two layers:
+
+### Layer 1 — Home (`lib/catalog/design_catalog.dart`)
+- `DesignCatalog` StatefulWidget with `CustomScrollView` + `SliverAppBar`
+- `SliverAppBar(pinned: true, floating: true, snap: true, expandedHeight: 160)`
+- `SliverGrid(crossAxisCount: 2, childAspectRatio: 1.1)` of `_CategoryCard`
+- `_Category` model has: `id, title, subtitle, icon, color, count, tags, destination`
+- Navigation uses `PageRouteBuilder` + `SlideTransition`:
+
+```dart
+PageRouteBuilder(
+  pageBuilder:        (_, _, _) => category.destination,   // single _ lint rule
+  transitionDuration: DSDuration.normal,
+  transitionsBuilder: (_, anim, _, child) => SlideTransition(
+    position: Tween(begin: const Offset(1, 0), end: Offset.zero)
+        .animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
+    child: child,
+  ),
+)
+```
+
+### Layer 2 — Detail screens (`lib/catalog/screens/*.dart`)
+Each screen uses `CatalogDetailScaffold` + `CatalogEntry` from `detail_scaffold.dart`:
+
+```dart
+CatalogDetailScaffold(
+  title:      'Component Name',
+  searchHint: 'Search variant...',
+  entries: [
+    CatalogEntry(
+      name:        'Filled',
+      description: 'DSButton — primary action',
+      tags:        ['filled', 'primary', 'cta'],
+      builder: (ctx) => DSButton(
+        label:     'Label',
+        onPressed: () {},
+      ),
+    ),
+  ],
+)
+```
+
+### Adding a new catalog screen (full template)
+
+```dart
+// lib/catalog/screens/my_component_screen.dart
+import 'package:flutter/material.dart';
+import '../../design_system.dart';
+import '../widgets/detail_scaffold.dart';
+
+class CatalogMyComponentScreen extends StatelessWidget {
+  const CatalogMyComponentScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return CatalogDetailScaffold(
+      title:      'My Component',
+      searchHint: 'Search type...',
+      entries: [
+        CatalogEntry(
+          name:        'Basic',
+          description: 'DSMyComponent — default usage',
+          tags:        ['basic', 'default'],
+          builder: (ctx) => DSMyComponent(),
+        ),
+        // Interactive: use ctx for showing sheets/dialogs
+        CatalogEntry(
+          name:        'With Sheet',
+          description: 'Opens a bottom sheet',
+          tags:        ['interactive', 'sheet'],
+          builder: (ctx) => DSButton(
+            label:     'Open Sheet',
+            onPressed: () => DSBottomSheet.show(context: ctx, child: ...),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// Private helpers in the same file — do NOT create separate files
+class _MyHelper extends StatelessWidget { ... }
+```
+
+Then register in `_categories` in `design_catalog.dart`:
+```dart
+_Category(
+  id:          'my_component',
+  title:       'My Component',
+  subtitle:    'Variant A · Variant B',
+  icon:        Icons.widgets_outlined,
+  color:       DSColors.brandSecondary,
+  count:       '2 variants',
+  tags:        ['my', 'component', 'custom'],
+  destination: CatalogMyComponentScreen(),
+),
+```
+
+### Lint rules for catalog code
+- Use single `_` for ALL unused callback params (never `__` or `___`)
+- `separatorBuilder: (_, _) => SizedBox(height: DSSpacing.s6)`
+- `pageBuilder: (_, _, _) => destination`
+- `transitionsBuilder: (_, anim, _, child) => ...`
+
+## PERSONA BEHAVIOR
+
+When user describes UI (designer mode):
+- Map description → DS tokens and widgets
+- Leave action slots as: `onPressed: null, // TODO(dev): implement`
+- If visual requirement has no matching token → suggest editing tokens.json
+
+When user asks to wire logic (developer mode):
+- DO NOT change any visual properties
+- ONLY add: callbacks, controllers, state management calls
+- Handle loading with `isLoading` prop
+- Handle errors with `DSDialog.alert`
+
+## WHEN VISUAL DOESN'T MATCH TOKENS
+
+Suggest updating tokens.json:
+```
+"This color/size isn't in the current design tokens.
+Options:
+1. Add to assets/design_tokens/tokens.json then run:
+   dart run tools/generate_tokens.dart
+2. Use closest existing token: DSColors.___"
+```

@@ -1,0 +1,269 @@
+{
+  "$description": "Component-level design config. Designer sets visual properties. Dev fills in ACTION slots.",
+  "$version": "1.0.0",
+
+  "button": {
+    "$description": "Button component variants",
+    "size": {
+      "sm":  { "height": 32, "paddingH": 12, "paddingV": 6,  "textStyle": "label-medium", "iconSize": 16 },
+      "md":  { "height": 44, "paddingH": 16, "paddingV": 10, "textStyle": "label-large",  "iconSize": 20 },
+      "lg":  { "height": 52, "paddingH": 20, "paddingV": 14, "textStyle": "label-large",  "iconSize": 24 }
+    },
+    "variant": {
+      "filled": {
+        "background":        "{color.brand.primary}",
+        "backgroundHover":   "{color.brand.primary-dark}",
+        "backgroundDisabled":"{color.neutral.200}",
+        "foreground":        "{color.text.on-primary}",
+        "foregroundDisabled":"{color.text.disabled}",
+        "border":            "none",
+        "radius":            "{radius.md}"
+      },
+      "outlined": {
+        "background":        "transparent",
+        "backgroundHover":   "{color.brand.primary-light}",
+        "foreground":        "{color.brand.primary}",
+        "foregroundDisabled":"{color.text.disabled}",
+        "border":            "{color.brand.primary}",
+        "borderWidth":       1.5,
+        "radius":            "{radius.md}"
+      },
+      "ghost": {
+        "background":        "transparent",
+        "backgroundHover":   "{color.brand.primary-light}",
+        "foreground":        "{color.brand.primary}",
+        "foregroundDisabled":"{color.text.disabled}",
+        "border":            "none",
+        "radius":            "{radius.md}"
+      },
+      "destructive": {
+        "background":        "{color.semantic.error}",
+        "backgroundHover":   "#D93025",
+        "foreground":        "{color.text.on-primary}",
+        "foregroundDisabled":"{color.text.disabled}",
+        "border":            "none",
+        "radius":            "{radius.md}"
+      }
+    },
+    "actions": {
+      "$description": "DEV: Implement these callbacks in your screen/widget",
+      "onPressed": "() => __DEV_ACTION__",
+      "onLongPress": "() => __DEV_ACTION__ (optional)"
+    }
+  },
+
+  "input": {
+    "$description": "Text field / input component",
+    "default": {
+      "height":             56,
+      "paddingH":           16,
+      "paddingV":           12,
+      "textStyle":          "body-large",
+      "labelStyle":         "body-small",
+      "helperStyle":        "body-small",
+      "background":         "{color.surface.background}",
+      "border":             "{color.border.default}",
+      "borderFocused":      "{color.border.focused}",
+      "borderError":        "{color.border.error}",
+      "borderWidth":        1,
+      "borderWidthFocused": 2,
+      "radius":             "{radius.sm}",
+      "labelColor":         "{color.text.secondary}",
+      "labelColorFocused":  "{color.brand.primary}",
+      "labelColorError":    "{color.semantic.error}",
+      "cursorColor":        "{color.brand.primary}"
+    },
+    "actions": {
+      "$description": "DEV: Wire these up in your form/controller",
+      "onChanged":   "(String value) => __DEV_ACTION__",
+      "onSubmitted": "(String value) => __DEV_ACTION__",
+      "validator":   "(String? value) => __DEV_ACTION__ (return null if valid, error string if invalid)"
+    }
+  },
+
+  "card": {
+    "$description": "Card surface component",
+    "variant": {
+      "elevated": {
+        "background": "{color.surface.surface-1}",
+        "shadow":     "{shadow.md}",
+        "border":     "none",
+        "radius":     "{radius.lg}",
+        "padding":    "{spacing.6}"
+      },
+      "outlined": {
+        "background": "{color.surface.background}",
+        "shadow":     "{shadow.none}",
+        "border":     "{color.border.default}",
+        "borderWidth":1,
+        "radius":     "{radius.lg}",
+        "padding":    "{spacing.6}"
+      },
+      "filled": {
+        "background": "{color.surface.surface-1}",
+        "shadow":     "{shadow.none}",
+        "border":     "none",
+        "radius":     "{radius.lg}",
+        "padding":    "{spacing.6}"
+      }
+    },
+    "actions": {
+      "$description": "DEV: Optional tap callback — card can be tappable or static",
+      "onTap":      "() => __DEV_ACTION__ (optional, makes card tappable)",
+      "onLongPress":"() => __DEV_ACTION__ (optional)"
+    }
+  },
+
+  "badge": {
+    "$description": "Status badge / chip component",
+    "variant": {
+      "default":  { "background": "{color.neutral.100}",         "foreground": "{color.text.primary}",   "radius": "{radius.full}", "paddingH": 8, "paddingV": 4, "textStyle": "label-small" },
+      "primary":  { "background": "{color.brand.primary-light}", "foreground": "{color.brand.primary}",  "radius": "{radius.full}", "paddingH": 8, "paddingV": 4, "textStyle": "label-small" },
+      "success":  { "background": "{color.semantic.success-light}","foreground": "{color.semantic.success}","radius": "{radius.full}", "paddingH": 8, "paddingV": 4, "textStyle": "label-small" },
+      "error":    { "background": "{color.semantic.error-light}", "foreground": "{color.semantic.error}",  "radius": "{radius.full}", "paddingH": 8, "paddingV": 4, "textStyle": "label-small" },
+      "warning":  { "background": "{color.semantic.warning-light}","foreground": "#5B4200",               "radius": "{radius.full}", "paddingH": 8, "paddingV": 4, "textStyle": "label-small" }
+    },
+    "dot": {
+      "size": 8,
+      "variant": {
+        "success": "{color.semantic.success}",
+        "error":   "{color.semantic.error}",
+        "warning": "{color.semantic.warning}",
+        "neutral": "{color.neutral.400}"
+      }
+    }
+  },
+
+  "avatar": {
+    "$description": "User avatar component",
+    "size": {
+      "xs": { "diameter": 24, "textStyle": "label-small" },
+      "sm": { "diameter": 32, "textStyle": "label-medium" },
+      "md": { "diameter": 40, "textStyle": "title-small" },
+      "lg": { "diameter": 56, "textStyle": "title-medium" },
+      "xl": { "diameter": 72, "textStyle": "title-large" }
+    },
+    "default": {
+      "background":  "{color.brand.primary-light}",
+      "foreground":  "{color.brand.primary}",
+      "radius":      "{radius.full}",
+      "borderColor": "{color.surface.background}",
+      "borderWidth": 2
+    }
+  },
+
+  "bottomSheet": {
+    "$description": "Bottom sheet modal component",
+    "default": {
+      "background":      "{color.surface.background}",
+      "handleColor":     "{color.neutral.300}",
+      "handleWidth":     40,
+      "handleHeight":    4,
+      "handleRadius":    "{radius.full}",
+      "topRadius":       "{radius.xl}",
+      "overlayColor":    "{color.surface.overlay}",
+      "padding":         "{spacing.6}",
+      "headerTextStyle": "title-medium",
+      "minHeight":       200,
+      "maxHeightRatio":  0.9
+    },
+    "actions": {
+      "$description": "DEV: Control sheet show/hide and handle dismiss",
+      "onDismiss":    "() => __DEV_ACTION__",
+      "isDismissible": true
+    }
+  },
+
+  "dialog": {
+    "$description": "Alert/confirmation dialog",
+    "default": {
+      "background":       "{color.surface.background}",
+      "radius":           "{radius.xl}",
+      "overlayColor":     "{color.surface.overlay}",
+      "padding":          "{spacing.7}",
+      "titleStyle":       "title-large",
+      "bodyStyle":        "body-medium",
+      "maxWidth":         400,
+      "actionAlignment":  "end"
+    },
+    "actions": {
+      "$description": "DEV: Implement confirm/cancel logic",
+      "onConfirm": "() => __DEV_ACTION__",
+      "onCancel":  "() => __DEV_ACTION__"
+    }
+  },
+
+  "topBar": {
+    "$description": "App bar / navigation bar at top of screen",
+    "default": {
+      "height":          56,
+      "background":      "{color.surface.background}",
+      "foreground":      "{color.text.primary}",
+      "titleStyle":      "title-large",
+      "subtitleStyle":   "body-small",
+      "shadow":          "{shadow.sm}",
+      "paddingH":        "{spacing.5}",
+      "iconSize":        "{icon.md}"
+    },
+    "actions": {
+      "$description": "DEV: Wire navigation and action icons",
+      "onLeadingTap":  "() => __DEV_ACTION__ (back button or menu)",
+      "onActionTap":   "(int index) => __DEV_ACTION__ (trailing action icons)"
+    }
+  },
+
+  "bottomNav": {
+    "$description": "Bottom navigation bar",
+    "default": {
+      "height":              64,
+      "background":          "{color.surface.background}",
+      "selectedColor":       "{color.brand.primary}",
+      "unselectedColor":     "{color.neutral.500}",
+      "indicatorColor":      "{color.brand.primary-light}",
+      "indicatorRadius":     "{radius.md}",
+      "labelStyle":          "label-small",
+      "iconSize":            "{icon.md}",
+      "shadow":              "{shadow.lg}"
+    },
+    "actions": {
+      "$description": "DEV: Handle tab switching",
+      "onTabChanged": "(int index) => __DEV_ACTION__"
+    }
+  },
+
+  "list": {
+    "$description": "List tile / row item component",
+    "default": {
+      "minHeight":       56,
+      "paddingH":        "{spacing.6}",
+      "paddingV":        "{spacing.4}",
+      "titleStyle":      "body-large",
+      "subtitleStyle":   "body-small",
+      "leadingSize":     40,
+      "trailingSize":    24,
+      "dividerColor":    "{color.border.default}",
+      "selectedBackground": "{color.brand.primary-light}"
+    },
+    "actions": {
+      "$description": "DEV: Handle list item interactions",
+      "onTap":       "() => __DEV_ACTION__",
+      "onLongPress": "() => __DEV_ACTION__ (optional)"
+    }
+  },
+
+  "snackbar": {
+    "$description": "Toast / snackbar notification",
+    "default": {
+      "background":   "{color.neutral.800}",
+      "foreground":   "{color.neutral.0}",
+      "radius":       "{radius.md}",
+      "paddingH":     "{spacing.6}",
+      "paddingV":     "{spacing.4}",
+      "textStyle":    "body-medium",
+      "actionStyle":  "label-large",
+      "actionColor":  "{color.brand.primary-light}",
+      "duration":     4000,
+      "maxWidth":     600
+    }
+  }
+}

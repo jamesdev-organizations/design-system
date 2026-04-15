@@ -1,0 +1,51 @@
+name: biz_design_system
+description: "BIZ Flutter Design System — tokens-driven, Figma-synced."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_screenutil: ^5.9.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # Used by tools/figma_sync.dart — only needed when running sync scripts
+  http: ^1.2.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/design_tokens/tokens.json
+    - assets/design_tokens/components.json
+
+  # ── Custom Fonts ────────────────────────────────────────────────────────────
+  # Add font files to assets/fonts/ then uncomment and update below.
+  # Download Inter: https://fonts.google.com/specimen/Inter
+  # Download JetBrains Mono: https://www.jetbrains.com/lp/mono/
+  #
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #         weight: 400
+  #       - asset: assets/fonts/Inter-Medium.ttf
+  #         weight: 500
+  #       - asset: assets/fonts/Inter-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Inter-Bold.ttf
+  #         weight: 700
+  #
+  #   - family: JetBrainsMono
+  #     fonts:
+  #       - asset: assets/fonts/JetBrainsMono-Regular.ttf
+  #         weight: 400
+  #       - asset: assets/fonts/JetBrainsMono-Medium.ttf
+  #         weight: 500
